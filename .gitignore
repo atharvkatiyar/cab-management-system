@@ -1,0 +1,23 @@
+# Compiled output
+bin/
+out/
+*.class
+
+# Local runtime data (auto-seeded on first run)
+data/
+*.obj
+
+# macOS
+.DS_Store
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
