@@ -32,46 +32,26 @@ A desktop **Cab Management System** built with **Java** and **Swing**, demonstra
 
 ## Architecture & OOP Concepts
 
-```mermaid
-classDiagram
-    class User {
-        <<abstract>>
-        -String name
-        -String phone
-        -String email
-        +getRole()* String
-    }
-    class Customer {
-        -String customerId
-        +getRole() String
-    }
-    class Driver {
-        -String driverId
-        -String licenseNumber
-        +getRole() String
-    }
-    class Cab {
-        -int cabId
-        -String cabNumber
-        -String cabType
-        -String status
-        -String assignedDriverId
-    }
-    class Booking {
-        -String bookingId
-        -Customer customer
-        -Cab cab
-        -BookingStatus status
-        -double distanceKm
-        -double fare
-        -String createdAt
-    }
-    User <|-- Customer
-    User <|-- Driver
-    Booking --> Customer
-    Booking --> Cab
-    Cab --> Driver : assignedDriverId
+```text
+User (abstract: name, phone, email, getRole())
+├── Customer (customerId)
+└── Driver (driverId, licenseNumber)
+
+Cab (cabId, cabNumber, cabType, status, assignedDriverId ──▶ Driver)
+
+Booking (bookingId, pickup, drop, distanceKm, fare, status, createdAt)
+├── customer ──▶ Customer
+└── cab      ──▶ Cab
 ```
+
+| Class | Role |
+| ----- | ---- |
+| `User` | Abstract base class defining shared contact fields and abstract `getRole()`. |
+| `Customer` | Extends `User` with `customerId`. |
+| `Driver` | Extends `User` with `driverId` and `licenseNumber`. |
+| `Cab` | Fleet vehicle with type, availability status, and optional `assignedDriverId`. |
+| `Booking` | Links a `Customer` and `Cab` with route, distance, fare, timestamp, and `BookingStatus` enum. |
+| `DataManager` | Centralized in-memory store, fare calculator, duplicate/safety checks, demo seeder, and serialization. |
 
 - **Abstraction & Inheritance**: `User` abstract base class extended by `Customer` and `Driver`.
 - **Polymorphism**: Overridden `getRole()` and `toString()` methods across domain models.
@@ -123,6 +103,7 @@ Cab_management/
 │       ├── DriverDashboard.java            # Driver portal, ride lifecycle & earnings dialogs
 │       ├── DriverProfileForm.java          # Driver CRUD screen
 │       └── CabManagementFrame.java         # Cab fleet CRUD & driver assignment screen
+├── docs/                                   # Application screenshots for README
 ├── .gitignore
 └── README.md
 ```
@@ -136,4 +117,17 @@ Cab_management/
 
 ## Screenshots
 
-> Add 2–3 screenshots in a `docs/` folder (Home, Book a Cab, Driver Ride Requests) and link them here to make the repository even more engaging.
+### Home Screen
+![Home Screen](docs/home.png)
+
+### Customer Portal
+![Customer Portal](docs/customer-portal.png)
+
+### Book a Cab
+![Book a Cab](docs/book-cab.png)
+
+### Active Ride Requests (Driver Portal)
+![Active Ride Requests](docs/ride-requests.png)
+
+### Cab Management
+![Cab Management](docs/cab-management.png)
